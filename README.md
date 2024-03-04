@@ -1,93 +1,197 @@
-# Documentation
+ 1. DetNetWiFi-ns3 framework overview
+
+This repository holds the ns-3 DetNetWiFi simulation framework for wireless/wired deterministic networks:
+
+The framework holds the following components:
+
+* Modelling of TSN endpoints and TSN enabled switches interconnected to TSN WLAN regions. Multiple TSN end-points interconnected to 2 TSN-enabled switches; a switch interconnects to a TSN WLAN region. See TSNWiFi example. On the wired part, integrates a Time-aware Shaper based on the [code of Krummacker et al](https://www.researchgate.net/profile/Dennis-Krummacker/publication/348431501_TSN_Simulation_Time-Aware_Shaper_implemented_in_ns-3/links/5ffec2c0299bf140888ff7cd/TSN-Simulation-Time-Aware-Shaper-implemented-in-ns-3.pdf).
+
+* TWT-based time-aware scheduling as described in ([Documentation, Proposal for Time Aware Scheduling](https://git.fortiss.org/iiot_external/detnetwifi-ns3/-/blob/main/Documentation/IEEENOMS_TSNWiFi_Schneider_Sofia_Kovatsch.pdf). See also the  [Youtube video](https://www.youtube.com/watch?v=J2Hy3X61ts8)
+
+* Timing Model providing support for Clocks per node. This block provides individual node clocks, to model synchronisation aspects. On the wired region, each node can therefore synchronise its own local clock to the IEEE 1588 Grandmaster clock residing on one of the switches. Each of the wireless nodes also contains a local clock.
+
+* Fine Time Measurement protocol based synchronisation, as  [Documentation, Fine time Measurement protocol based synchronization](https://git.fortiss.org/iiot_external/detnetwifi-ns3/-/blob/main/Documentation/TSNWiFi_TimeSync-7.pdf). The framework holds the FTM-PTP synchronisation proposal developed in the context of the fortiss project TSNWiFi. The FTM code (synchronisation) has been adapted from the TU Berlin FTM code for localization, available here: https://github.com/tkn-tub/wifi-ftm-ns3. 
+
+* Examples: Examples are available under [ns-3.34/scratch/](https://git.fortiss.org/iiot_external/detnetwifi-ns3/-/tree/main/ns-3.34/scratch). [TSNWiFi.cc](https://git.fortiss.org/iiot_external/detnetwifi-ns3/-/tree/main/ns-3.34/scratch/TSNWifi) holds an example with 1 TSN wired region interconnected to 1 WTSN region. [DetNetWiFi.cc](hhttps://git.fortiss.org/iiot_external/detnetwifi-ns3/-/tree/main/ns-3.34/scratch/DetNetWifi_Scenario1) holds an example for OBSS WTSN regions.
+
+* [Documentation](./Documentation). Tutorials on the framework; scientific publications, etc.
 
 
 
-## Getting started
+# 2. How to Install
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- If you want to use iPerf to model traffic, or any other use space command, then you need ns-3 DCE (Direct code execution). DCE requires Ubuntu 18.04 (does not run yet in Ubuntu 20 https://www.google.com/search?client=firefox-b-d&q=ns%2F3+DCE).
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Installing ns-3 DCE is OPTIONAL and not covered in our exmaples; in TSNWiFi.cc you have some commented code to understand how to run iPerf.
 
-## Add your files
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 2.1 Install ns-3.34 (MANDATORY) and ns-3-DCE (OPTIONAL)
+The instructions to install ns-3 and ns-3-DCE are derived from: https://www.nsnam.org/docs/dce/manual/html/getting-started.html. We rely on bake, a new tool in ns. See https://www.nsnam.org/wiki/Installation#Installation_with_Bake
 
-```
-cd existing_repo
-git remote add origin https://git.fortiss.org/iiot_external/ns-3-detnetwifi/documentation.git
-git branch -M main
-git push -uf origin main
-```
+**NOTE: DCE is only required if you want to use iPerf, and that requires that you use Ubuntu 18.04. Our code DOES NOT require DCE! You can use any traffic generator you want, including ns-3 traffic models. The current DCE version is 1.11 and can only be used in Ubuntu versions up to 18.04; DCE version 1.12 is expected to run in Ubuntu 20.04 in 2022. Info: https://github.com/direct-code-execution/ns-3-dce/wiki/Roadmap**
 
-## Integrate with your tools
+For Ubuntu 20.04, please check the steps here: https://karimmd.github.io/post/tutorial/ns3_installation/ to ensure an adequate use of dependencies:
 
-- [ ] [Set up project integrations](https://git.fortiss.org/iiot_external/ns-3-detnetwifi/documentation/-/settings/integrations)
+* **Update the Ubuntu Repo and Existing Applications**
 
-## Collaborate with your team
+_sudo apt update
+sudo apt -y upgrade_
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
 
-## Test and Deploy
+* **Install Core Dependencies for Build and Compilation**
 
-Use the built-in continuous integration in GitLab.
+_sudo apt install build-essential libsqlite3-dev libboost-all-dev libssl-dev git python3-setuptools castxml_
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+* **Install Dependencies for NS-3 Python bindings**
 
-***
+_sudo apt install gir1.2-goocanvas-2.0 gir1.2-gtk-3.0 libgirepository1.0-dev python3-dev python3-gi python3-gi-cairo python3-pip python3-pygraphviz python3-pygccxml_
 
-# Editing this README
+* **Install Dependencies for NS-3**
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+_sudo apt install g++ pkg-config sqlite3 qt5-default mercurial ipython3 openmpi-bin openmpi-common openmpi-doc libopenmpi-dev autoconf cvs bzr unrar gdb valgrind uncrustify doxygen graphviz imagemagick python3-sphinx dia tcpdump libxml2 libxml2-dev cmake libc6-dev libc6-dev-i386 libclang-6.0-dev llvm-6.0-dev automake_
 
-## Suggestions for a good README
+* **Install Additional Python Packages**
+_sudo su 
+cd
+pip3 install kiwi
+exit
+cd_
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
+* **Download and Install NS-3 and NetAnim**
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+git clone https://gitlab.com/nsnam/bake
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+export BAKE_HOME=`pwd`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+export PATH=$PATH:$BAKE_HOME:$BAKE_HOME/build/bin
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+export PYTHONPATH=$PYTHONPATH:$BAKE_HOME:$BAKE_HOME/build/lib
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+**In bake:**
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+./bake.py configure -e ns-3.34
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+./bake.py check
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+This will download the selected modules, all their dependencies and build ns-3 with all these independent modules. You can also perform this installation step by step, i.e. by calling download and build in different steps. 
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+./bake.py download
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+./bake.py deploy
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+After these steps you have ns-3 ready to run. You can check different tutorials here. https://www.nsnam.org/wiki/Installation#Validating
 
-## License
-For open source projects, say how it is licensed.
+**IF you want to use iPerf, then install dce. OPTIONAL**
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**For versions of Ubuntu up to 18.04:**
+
+./bake.py configure -e dce-ns3-1.11
+
+./bake.py download
+
+./bake.py deploy
+
+**For Ubuntu 20.04, install dce-dev (https://www.nsnam.org/wiki/GSoC2018_DCE_Upgrade#Install_Direct_Code_Execution)**
+
+https://ns-3-dce-gsoc-2018.github.io/
+
+Dependencies:
+
+apt get install bison
+
+apt get install flex
+
+
+
+## 2.2 Copy our repository
+
+git clone https://git.fortiss.org/iiot_external/detnetwifi-ns3.git
+
+
+- Move to ns-3.34 folder
+- Type        ./waf configure --cxx-standard=-std=c++17 in command window
+- Then,  type ./waf build 
+- It is recommended to update the g++ compiler version to 8 or above before installation
+
+
+## 2.3 OPTIONAL: Install and Test iPerf with ns-3 (Requires Ubuntu 18.04 and ns-3 DCE)
+- iPerf can be used to model traffic accordingly to the TSN Traffic profiles are provided in deliverable D2.1 (https://sharepoint.fortiss.org/projects/detnetwifi/Shared%20Documents/Deliverables/D2.1/DetNetWiFi_DeliverableD2.1.pdf?d=w069686d7410c480bb1acf3840d1a57e0)
+
+- run first the example for iPerf in ns-3-dce:
+
+cd source/ns-3-dce
+
+./waf --run dce-iperf 
+
+OR
+
+./waf --run iperf-example
+
+- we have tested iPerf 3 (v3.1), with the following add-ons:
+
+I. https://github.com/RichardWithnell/iperf/tree/dce
+Added compatibility with DCE
+
+II. https://github.com/woody77/iperf/tree/pacing_timer
+Added pacing functionality
+
+I. is the main repository, copy only "pacing" functionality from II. 
+
+File changes:
+* cjson.c
+* iperf_api.c
+* iperf_api.h
+* iperf.h
+* iperf_util.c
+* iperf_udp.c
+* iperf_tcp.c
+* iperf_locale.c
+
+Note: 
+* Search for "pacing" in II and add all the required code to I.
+* WIP: Parallel streams, function only with 1 stream now.
+
+./configure CFLAGS="-g -U_FORTIFY_SOURCE -fPIC" LDFLAGS="-pie -rdynamic" --with-pic --disable-shared --disable-static --without-openssl
+
+make 
+
+# 3. Run the ns-3 DetNetWiFi Examples
+We provide an example, the DetNetWiFiScenario1 example, which is based on the modelling of the DetNetWiFi demonstrator. Currently the model considers 1 TSN wired region and 2 OBSSs.
+
+For ns-3 logging, etc., check https://www.nsnam.org/docs/release/3.7/tutorial/tutorial_21.html
+
+## 3.1 TSNWiFi.cc
+- The TSNWiFi example, available in [scratch/TSNWiFi](https://git.fortiss.org/iiot/detnetwifi-ns3/-/tree/main/ns-3.34/scratch/TSNWifi), provides a basic TSN wired/wireless scenario interconnecting 1 wired TSN region with 1 WTSN region.
+
+cd <yourpath>/ns3-34/
+
+export NS_LOG=UdpEchoClientApplication=level_all
+
+./waf --run scratch/TSNWiFi/TSNWifi.cc
+
+## 3.2 DetNetWiFi.cc
+- The DetNetWiFi_Scenario1.cc example, available in [scratch/DetNetWifi_Scenario1](https://git.fortiss.org/iiot/detnetwifi-ns3/-/tree/main/ns-3.34/scratch/DetNetWifi_Scenario1), provides an OBSS scenario with 2 APs (2 BSSs) and multiple STAs.
+
+cd <yourpath>/ns3-34/
+
+./waf --run DetNetWifi_Scenario1
+
+# 4. Creating a new Example Scenario
+
+On your local repository, Call your Scenario DetNetWiFi_Scenariox.cc
+
+* create a folder under ns-3.34/scratch/DetNetWiFi_Scenariox/
+* ensure adequate commenting and authoring in accordance with the fortiss IIOT rules (check the internal wiki)
+* Check .gitignore on the folder scratch, and ensure your directory is visible!
+
+
+
+# Credits
+* Overall code check-up: Rute C. Sofia, Sugandh Huthanahally Mohan
+* Time synchronisation aspects, FTM, time model: Sugandh Huthanally Mohan
+* Initial Scheduling, TAS integration, TWT aspects: Chitiphat Chongaroonngamsaeng
+* Frame preemption validation: Chitiphat Chongaroonngamsaeng
+* Multi-AP co-OFDMA coordination: Ahmed Ansari, Manel Khelifi
+* Multi-AP adaptive scheduling aspects: Chitiphat Chongaroonngamsaeng, Sugandh Huthanahally Mohan, Ahmed Ansari
+
