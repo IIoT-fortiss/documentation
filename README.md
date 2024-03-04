@@ -99,10 +99,28 @@ cd ns-allinone-3.36.1/ns-3.36.1
 ./ns3 build
 ./test.py
 
-### 2.2.1 Running with ns-3.36 (Testbed in Ubuntu 22.04)
+### 2.2.1 Install and run DetNetWiFi
+
+We advise downloading the code to a separate folder, and then copying the respective directories to the ns-3.36 source.
+
+On your folder:
+
+git clone https://git.fortiss.org/iiot/ns3-detnetwifi-framework/ns3-36-detnetwifi.git
+
+Copy the content in your folder to ns-allinone-3.36.1/ns-3.36-1/src (clock, tsnwifi, core, network, wifi and tsn) and replace the scratch folder with the existing folder to run the examples.
+
+Configure and build ns3:
+https://www.nsnam.org/docs/tutorial/html/getting-started.html
+./ns3 configure --enable-tests --enable-examples
+./ns3 build
 
 
 # 3. Run the ns-3 DetNetWiFi Examples
+
+The folders provided represent models or some changes to files.
+In tsnwifi, you have different files to test detnetwifi under examples.
+
+
 We provide an example, the DetNetWiFiScenario1 example, which is based on the modelling of the DetNetWiFi demonstrator. Currently the model considers 1 TSN wired region and 2 OBSSs.
 
 For ns-3 logging, etc., check https://www.nsnam.org/docs/release/3.7/tutorial/tutorial_21.html
