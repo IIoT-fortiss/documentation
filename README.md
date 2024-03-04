@@ -152,6 +152,11 @@ On your local repository, Call your Scenario DetNetWiFi_Scenariox.cc
 
 
 # Credits
+## ns-3.36 (ported) version
+* Overall code port: Samyuthka Sena
+* Testing and validation: Samyuthka Sena, Rute C. Sofia
+
+## ns-3.34 (original) version
 * Overall code check-up: Rute C. Sofia, Sugandh Huthanahally Mohan
 * Time synchronisation aspects, FTM, time model: Sugandh Huthanally Mohan
 * Initial Scheduling, TAS integration, TWT aspects: Chitiphat Chongaroonngamsaeng
