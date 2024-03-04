@@ -115,9 +115,9 @@ https://www.nsnam.org/docs/tutorial/html/getting-started.html
 ./ns3 build
 
 
-# 3. Run the ns-3 DetNetWiFi Examples
+# 3. Run the ns-3 DetNetWiFi Examples 
 
-The folders provided represent models or some changes to files.
+The folders provided represent models or some changes to files. In this explanation we refer to ns-3.36, but a similar approach should be followed in ns3-34 (remember, use waf in ns3-34).
 In tsnwifi, you have different files to test detnetwifi under examples.
 
 
@@ -137,7 +137,7 @@ export NS_LOG=UdpEchoClientApplication=level_all
 ## 3.2 DetNetWiFi.cc
 - The DetNetWiFi_Scenario1.cc example, available in [scratch/DetNetWifi_Scenario1](https://git.fortiss.org/iiot/detnetwifi-ns3/-/tree/main/ns-3.34/scratch/DetNetWifi_Scenario1), provides an OBSS scenario with 2 APs (2 BSSs) and multiple STAs.
 
-cd <yourpath>/ns3-34/
+cd <yourpath>/ns3-xx/
 
 ./waf --run DetNetWifi_Scenario1
 
