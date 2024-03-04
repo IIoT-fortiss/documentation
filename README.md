@@ -1,6 +1,6 @@
  1. DetNetWiFi-ns3 framework overview
 
-This repository holds the ns-3 DetNetWiFi simulation framework for wireless/wired deterministic networks:
+This repository holds the ns-3 DetNetWiFi simulation framework for wireless/wired deterministic networks developed by fortiss.
 
 The framework holds the following components:
 
@@ -20,91 +20,17 @@ The framework holds the following components:
 
 # 2. How to Install
 
-- If you want to use iPerf to model traffic, or any other use space command, then you need ns-3 DCE (Direct code execution). DCE requires Ubuntu 18.04 (does not run yet in Ubuntu 20 https://www.google.com/search?client=firefox-b-d&q=ns%2F3+DCE).
-
-- Installing ns-3 DCE is OPTIONAL and not covered in our exmaples; in TSNWiFi.cc you have some commented code to understand how to run iPerf.
+DetNetWiFi can run on ns-3.34 (original, rf. to section 2.1) or ns-3.36 (rf. to section 2.2)
 
 
-## 2.1 Install ns-3.34 (MANDATORY) and ns-3-DCE (OPTIONAL)
+## 2.1 Running with ns-3.34 
 The instructions to install ns-3 and ns-3-DCE are derived from: https://www.nsnam.org/docs/dce/manual/html/getting-started.html. We rely on bake, a new tool in ns. See https://www.nsnam.org/wiki/Installation#Installation_with_Bake
 
-**NOTE: DCE is only required if you want to use iPerf, and that requires that you use Ubuntu 18.04. Our code DOES NOT require DCE! You can use any traffic generator you want, including ns-3 traffic models. The current DCE version is 1.11 and can only be used in Ubuntu versions up to 18.04; DCE version 1.12 is expected to run in Ubuntu 20.04 in 2022. Info: https://github.com/direct-code-execution/ns-3-dce/wiki/Roadmap**
 
-For Ubuntu 20.04, please check the steps here: https://karimmd.github.io/post/tutorial/ns3_installation/ to ensure an adequate use of dependencies:
-
-* **Update the Ubuntu Repo and Existing Applications**
-
-_sudo apt update
-sudo apt -y upgrade_
+For Ubuntu 20.04, please check the steps here: https://karimmd.github.io/post/tutorial/ns3_installation/ to ensure an adequate use of dependencies.
 
 
-* **Install Core Dependencies for Build and Compilation**
-
-_sudo apt install build-essential libsqlite3-dev libboost-all-dev libssl-dev git python3-setuptools castxml_
-
-* **Install Dependencies for NS-3 Python bindings**
-
-_sudo apt install gir1.2-goocanvas-2.0 gir1.2-gtk-3.0 libgirepository1.0-dev python3-dev python3-gi python3-gi-cairo python3-pip python3-pygraphviz python3-pygccxml_
-
-* **Install Dependencies for NS-3**
-
-_sudo apt install g++ pkg-config sqlite3 qt5-default mercurial ipython3 openmpi-bin openmpi-common openmpi-doc libopenmpi-dev autoconf cvs bzr unrar gdb valgrind uncrustify doxygen graphviz imagemagick python3-sphinx dia tcpdump libxml2 libxml2-dev cmake libc6-dev libc6-dev-i386 libclang-6.0-dev llvm-6.0-dev automake_
-
-* **Install Additional Python Packages**
-_sudo su 
-cd
-pip3 install kiwi
-exit
-cd_
-
-
-* **Download and Install NS-3 and NetAnim**
-
-git clone https://gitlab.com/nsnam/bake
-
-export BAKE_HOME=`pwd`
-
-export PATH=$PATH:$BAKE_HOME:$BAKE_HOME/build/bin
-
-export PYTHONPATH=$PYTHONPATH:$BAKE_HOME:$BAKE_HOME/build/lib
-
-**In bake:**
-
-./bake.py configure -e ns-3.34
-
-./bake.py check
-
-This will download the selected modules, all their dependencies and build ns-3 with all these independent modules. You can also perform this installation step by step, i.e. by calling download and build in different steps. 
-
-./bake.py download
-
-./bake.py deploy
-
-After these steps you have ns-3 ready to run. You can check different tutorials here. https://www.nsnam.org/wiki/Installation#Validating
-
-**IF you want to use iPerf, then install dce. OPTIONAL**
-
-**For versions of Ubuntu up to 18.04:**
-
-./bake.py configure -e dce-ns3-1.11
-
-./bake.py download
-
-./bake.py deploy
-
-**For Ubuntu 20.04, install dce-dev (https://www.nsnam.org/wiki/GSoC2018_DCE_Upgrade#Install_Direct_Code_Execution)**
-
-https://ns-3-dce-gsoc-2018.github.io/
-
-Dependencies:
-
-apt get install bison
-
-apt get install flex
-
-
-
-## 2.2 Copy our repository
+## 2.1.1 Copy DetNetWiFi for ns-3.34
 
 git clone https://git.fortiss.org/iiot_external/detnetwifi-ns3.git
 
@@ -113,6 +39,13 @@ git clone https://git.fortiss.org/iiot_external/detnetwifi-ns3.git
 - Type        ./waf configure --cxx-standard=-std=c++17 in command window
 - Then,  type ./waf build 
 - It is recommended to update the g++ compiler version to 8 or above before installation
+
+
+## 2.2 Install ns-3.36
+
+
+
+
 
 
 ## 2.3 OPTIONAL: Install and Test iPerf with ns-3 (Requires Ubuntu 18.04 and ns-3 DCE)
