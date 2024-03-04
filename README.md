@@ -30,7 +30,7 @@ The instructions to install ns-3 and ns-3-DCE are derived from: https://www.nsna
 For Ubuntu 20.04, please check the steps here: https://karimmd.github.io/post/tutorial/ns3_installation/ to ensure an adequate use of dependencies.
 
 
-## 2.1.1 Copy DetNetWiFi for ns-3.34
+### 2.1.1 Copy DetNetWiFi for ns-3.34
 
 git clone https://git.fortiss.org/iiot_external/detnetwifi-ns3.git
 
@@ -41,14 +41,7 @@ git clone https://git.fortiss.org/iiot_external/detnetwifi-ns3.git
 - It is recommended to update the g++ compiler version to 8 or above before installation
 
 
-## 2.2 Install ns-3.36
-
-
-
-
-
-
-## 2.3 OPTIONAL: Install and Test iPerf with ns-3 (Requires Ubuntu 18.04 and ns-3 DCE)
+### 2.2.1 OPTIONAL: Install and Test iPerf with ns-3 (Requires Ubuntu 18.04 and ns-3 DCE)
 - iPerf can be used to model traffic accordingly to the TSN Traffic profiles are provided in deliverable D2.1 (https://sharepoint.fortiss.org/projects/detnetwifi/Shared%20Documents/Deliverables/D2.1/DetNetWiFi_DeliverableD2.1.pdf?d=w069686d7410c480bb1acf3840d1a57e0)
 
 - run first the example for iPerf in ns-3-dce:
@@ -88,6 +81,26 @@ Note:
 ./configure CFLAGS="-g -U_FORTIFY_SOURCE -fPIC" LDFLAGS="-pie -rdynamic" --with-pic --disable-shared --disable-static --without-openssl
 
 make 
+
+## 2.2 Running with ns-3.36 (Testbed in Ubuntu 22.04)
+
+Check:  https://www.nsnam.com/2022/06/ns3-installation-in-ubuntu-2204.html
+
+
+Dependencies:
+sudo apt install g++ python3 python3-dev pkg-config sqlite3 cmake python3-setuptools git qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools gir1.2-goocanvas-2.0 python3-gi python3-gi-cairo python3-pygraphviz gir1.2-gtk-3.0 ipython3 openmpi-bin openmpi-common openmpi-doc libopenmpi-dev autoconf cvs bzr unrar gsl-bin libgsl-dev libgslcblas0 wireshark tcpdump sqlite sqlite3 libsqlite3-dev  libxml2 libxml2-dev libc6-dev libc6-dev-i386 libclang-dev llvm-dev automake python3-pip libxml2 libxml2-dev libboost-all-dev 
+
+Download ns3-36-1 from https://www.nsnam.org/docs/release/3.36/tutorial/singlehtml/index.html
+
+Change into the ns-3.36 directory:
+
+cd ns-allinone-3.36.1/ns-3.36.1
+./ns3 configure --enable-examples –enable-tests
+./ns3 build
+./test.py
+
+### 2.2.1 Running with ns-3.36 (Testbed in Ubuntu 22.04)
+
 
 # 3. Run the ns-3 DetNetWiFi Examples
 We provide an example, the DetNetWiFiScenario1 example, which is based on the modelling of the DetNetWiFi demonstrator. Currently the model considers 1 TSN wired region and 2 OBSSs.
