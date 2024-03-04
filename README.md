@@ -107,7 +107,12 @@ On your folder:
 
 git clone https://git.fortiss.org/iiot/ns3-detnetwifi-framework/ns3-36-detnetwifi.git
 
-Copy the content in your folder to ns-allinone-3.36.1/ns-3.36-1/src (clock, tsnwifi, core, network, wifi and tsn) and replace the scratch folder with the existing folder to run the examples.
+Copy the directories clock, tsnwifi, core, network, wifi and tsn to ns-allinone-3.36.1/ns-3.36-1/src
+
+
+
+Copy scratch to ns-allinone-3.36.1/ns-3.36-1/
+
 
 Configure and build ns3:
 https://www.nsnam.org/docs/tutorial/html/getting-started.html
