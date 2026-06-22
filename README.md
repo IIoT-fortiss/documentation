@@ -22,11 +22,12 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Venue | Year | Topic |
 |------|-------|------|-------|
+| [2026-Dynamic-RU-Allocation.pdf](Papers/2026-Dynamic-RU-Allocation.pdf) | — | 2026 | Dynamic Resource-Unit Allocation for Wi-Fi 6 OFDMA in DetNetWiFi |
 | [2024-BookChapter\_DetNetWiFi.pdf](Papers/2024-BookChapter_DetNetWiFi.pdf) | Book chapter | 2024 | Comprehensive overview of the DetNetWiFi framework, architecture, and results |
-| [WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf](Papers/WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf) | IEEE WPMC | 2024 | Probabilistic co-OFDMA channel-sharing algorithm for multi-AP DetNetWiFi |
-| [WiMob2023-FTM-Multi-AP-TSN.pdf](Papers/WiMob2023-FTM-Multi-AP-TSN.pdf) | IEEE WiMob | 2023 | FTM-based ranging and synchronisation in multi-AP TSN scenarios |
-| [IEEENOMS2022\_TSNWiFi\_Schneider\_Sofia\_Kovatsch.pdf](Papers/IEEENOMS2022_TSNWiFi_Schneider_Sofia_Kovatsch.pdf) | IEEE NOMS | 2022 | Initial TSN-over-Wi-Fi framework: TWT-based time-aware scheduling and wired/wireless TSN integration |
-| [WPMC2022-TSNWiFi\_TimeSync-7.pdf](Papers/WPMC2022-TSNWiFi_TimeSync-7.pdf) | IEEE WPMC | 2022 | FTM-based time synchronisation for TSN Wi-Fi (FTM-PTP proposal) |
+| [2024-WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf](Papers/2024-WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf) | IEEE WPMC | 2024 | Probabilistic co-OFDMA channel-sharing algorithm for multi-AP DetNetWiFi |
+| [2023-WiMob2023-FTM-Multi-AP-TSN.pdf](Papers/2023-WiMob2023-FTM-Multi-AP-TSN.pdf) | IEEE WiMob | 2023 | FTM-based ranging and synchronisation in multi-AP TSN scenarios |
+| [2022-IEEENOMS2022\_TSNWiFi\_Schneider\_Sofia\_Kovatsch.pdf](Papers/2022-IEEENOMS2022_TSNWiFi_Schneider_Sofia_Kovatsch.pdf) | IEEE NOMS | 2022 | Initial TSN-over-Wi-Fi framework: TWT-based time-aware scheduling and wired/wireless TSN integration |
+| [2022-WPMC2022-TSNWiFi\_TimeSync-7.pdf](Papers/2022-WPMC2022-TSNWiFi_TimeSync-7.pdf) | IEEE WPMC | 2022 | FTM-based time synchronisation for TSN Wi-Fi (FTM-PTP proposal) |
 
 ---
 
@@ -34,11 +35,11 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Year | Description |
 |------|------|-------------|
+| [2026-detnetwifi\_carousel.pdf](Demos_Tutorials/2026-detnetwifi_carousel.pdf) | 2026 | Demo carousel / poster summarising the current DetNetWiFi prototype |
+| [2026-detnetwifi\_demo\_v2.mp4](Demos_Tutorials/2026-detnetwifi_demo_v2.mp4) | 2026 | Recorded demonstration video (ns-3.48 scenarios: TSNWifi, Scenario1, FTM, DRA, QoS) |
 | [2022-IEEE\_WPMC2022\_Tutorial\_PartI.pdf](Demos_Tutorials/2022-IEEE_WPMC2022_Tutorial_PartI.pdf) | 2022 | IEEE WPMC Tutorial Part I — introduction to TSN, DetNet, and the Wi-Fi extension challenges |
 | [2022-IEEE\_WPMC2022\_Tutorial\_PartII\_Multi-AP-Coordination\_Khelifi.pdf](Demos_Tutorials/2022-IEEE_WPMC2022_Tutorial_PartII_Multi-AP-Coordination_Khelifi.pdf) | 2022 | IEEE WPMC Tutorial Part II — multi-AP coordination and co-OFDMA concepts |
 | [2022-IEEE\_WPMC2022\_Tutorial\_partIII\_v1.pdf](Demos_Tutorials/2022-IEEE_WPMC2022_Tutorial_partIII_v1.pdf) | 2022 | IEEE WPMC Tutorial Part III — ns-3 simulation framework walkthrough |
-| [2026-detnetwifi\_carousel.pdf](Demos_Tutorials/2026-detnetwifi_carousel.pdf) | 2026 | Demo carousel / poster summarising the current DetNetWiFi prototype |
-| [2026-detnetwifi\_demo\_v2.mp4](Demos_Tutorials/2026-detnetwifi_demo_v2.mp4) | 2026 | Recorded demonstration video (ns-3.48 scenarios: TSNWifi, Scenario1, FTM, DRA, QoS) |
 
 ---
 
@@ -46,9 +47,9 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Event | Year | Topic |
 |------|-------|------|-------|
-| [IIoT\_IARIAICNS2021\_KeynoteWireless.pdf](Presentations/IIoT_IARIAICNS2021_KeynoteWireless.pdf) | IARIA ICNS (Keynote) | 2021 | Wireless IIoT: challenges and deterministic networking over Wi-Fi |
 | [HannoverMesse2023\_5G\_Wireless\_DetNetWiFi\_RuteCSofia.pdf](Presentations/HannoverMesse2023_5G_Wireless_DetNetWiFi_RuteCSofia.pdf) | Hannover Messe | 2023 | 5G and Wi-Fi deterministic networking — DetNetWiFi demonstrator |
 | [ftm\_wimob2023\_1\_.pdf](Presentations/ftm_wimob2023_1_.pdf) | IEEE WiMob | 2023 | FTM-based time synchronisation — conference presentation slides |
+| [IIoT\_IARIAICNS2021\_KeynoteWireless.pdf](Presentations/IIoT_IARIAICNS2021_KeynoteWireless.pdf) | IARIA ICNS (Keynote) | 2021 | Wireless IIoT: challenges and deterministic networking over Wi-Fi |
 
 ---
 
@@ -56,9 +57,9 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Type | Year | Topic |
 |------|------|------|-------|
-| [FTM\_researchproject2022.pdf](Thesis_and_projects/FTM_researchproject2022.pdf) | Research project | 2022 | Fine Timing Measurement protocol implementation and validation in ns-3 |
-| [FTM-Multi-AP-Master.pdf](Thesis_and_projects/FTM-Multi-AP-Master.pdf) | Master thesis | 2023 | FTM-based ranging and time synchronisation for multi-AP TSN scenarios |
 | [Master\_Thesis\_DRA\_SaiMada\_2025.pdf](Thesis_and_projects/Master_Thesis_DRA_SaiMada_2025.pdf) | Master thesis | 2025 | Dynamic Resource-Unit Allocation (DRA) for Wi-Fi 6 OFDMA in DetNetWiFi (Sai Geetha Mada) |
+| [FTM-Multi-AP-Master.pdf](Thesis_and_projects/FTM-Multi-AP-Master.pdf) | Master thesis | 2023 | FTM-based ranging and time synchronisation for multi-AP TSN scenarios |
+| [FTM\_researchproject2022.pdf](Thesis_and_projects/FTM_researchproject2022.pdf) | Research project | 2022 | Fine Timing Measurement protocol implementation and validation in ns-3 |
 
 ---
 
