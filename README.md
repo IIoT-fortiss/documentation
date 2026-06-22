@@ -22,7 +22,7 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Venue | Year | Topic |
 |------|-------|------|-------|
-| [2026-Dynamic-RU-Allocation.pdf](Papers/2026-Dynamic-RU-Allocation.pdf) | — | 2026 | Dynamic Resource-Unit Allocation for Wi-Fi 6 OFDMA in DetNetWiFi |
+| [2026-Dynamic-RU-Allocation.pdf](Papers/2026-Dynamic-RU-Allocation.pdf) | arXiv (under submission) | 2026 | Dynamic Resource-Unit Allocation for Wi-Fi 6 OFDMA in DetNetWiFi |
 | [2024-BookChapter\_DetNetWiFi.pdf](Papers/2024-BookChapter_DetNetWiFi.pdf) | Book chapter | 2024 | Comprehensive overview of the DetNetWiFi framework, architecture, and results |
 | [2024-WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf](Papers/2024-WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf) | IEEE WPMC | 2024 | Probabilistic co-OFDMA channel-sharing algorithm for multi-AP DetNetWiFi |
 | [2023-WiMob2023-FTM-Multi-AP-TSN.pdf](Papers/2023-WiMob2023-FTM-Multi-AP-TSN.pdf) | IEEE WiMob | 2023 | FTM-based ranging and synchronisation in multi-AP TSN scenarios |
