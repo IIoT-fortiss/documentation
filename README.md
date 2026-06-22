@@ -22,11 +22,11 @@ Thesis_and_projects/    — master theses and student research projects
 
 | File | Venue | Year | Topic |
 |------|-------|------|-------|
+| [2024-BookChapter\_DetNetWiFi.pdf](Papers/2024-BookChapter_DetNetWiFi.pdf) | Book chapter | 2024 | Comprehensive overview of the DetNetWiFi framework, architecture, and results |
+| [WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf](Papers/WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf) | IEEE WPMC | 2024 | Probabilistic co-OFDMA channel-sharing algorithm for multi-AP DetNetWiFi |
+| [WiMob2023-FTM-Multi-AP-TSN.pdf](Papers/WiMob2023-FTM-Multi-AP-TSN.pdf) | IEEE WiMob | 2023 | FTM-based ranging and synchronisation in multi-AP TSN scenarios |
 | [IEEENOMS2022\_TSNWiFi\_Schneider\_Sofia\_Kovatsch.pdf](Papers/IEEENOMS2022_TSNWiFi_Schneider_Sofia_Kovatsch.pdf) | IEEE NOMS | 2022 | Initial TSN-over-Wi-Fi framework: TWT-based time-aware scheduling and wired/wireless TSN integration |
 | [WPMC2022-TSNWiFi\_TimeSync-7.pdf](Papers/WPMC2022-TSNWiFi_TimeSync-7.pdf) | IEEE WPMC | 2022 | FTM-based time synchronisation for TSN Wi-Fi (FTM-PTP proposal) |
-| [WiMob2023-FTM-Multi-AP-TSN.pdf](Papers/WiMob2023-FTM-Multi-AP-TSN.pdf) | IEEE WiMob | 2023 | FTM-based ranging and synchronisation in multi-AP TSN scenarios |
-| [WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf](Papers/WPMC2024-Co-OFDMA-ProbabilisticAlg.pdf) | IEEE WPMC | 2024 | Probabilistic co-OFDMA channel-sharing algorithm for multi-AP DetNetWiFi |
-| [2024-BookChapter\_DetNetWiFi.pdf](Papers/2024-BookChapter_DetNetWiFi.pdf) | Book chapter | 2024 | Comprehensive overview of the DetNetWiFi framework, architecture, and results |
 
 ---
 
