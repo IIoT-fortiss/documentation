@@ -66,9 +66,7 @@ Thesis_and_projects/    — master theses and student research projects
 
 ### ns-3.48 (latest) — `detnetwifi-ns48`
 
-The most recent codebase targets **ns-3.48** and is maintained at:
-
-> `/home/sofia/code/detnetwifi-ns48`  (local) — see its own `README.md` for full installation and usage instructions.
+The most recent codebase targets **ns-3.48** and is maintained in the sibling repository **`detnetwifi-ns48`** — see its own `README.md` for full installation and usage instructions.
 
 Key contents:
 
